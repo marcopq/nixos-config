@@ -43,7 +43,7 @@
     };
 
   users.users.marco.openssh.authorizedKeys.keys = [
-    # TODO: laptop public key (cat ~/.ssh/id_ed25519.pub on the laptop)
+    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIZneHxM401z15C2mHN6mPgS3TNejz3o6/xEXkiwfH68 macbook"
   ];
 
   # Set once at install time; never change it afterwards.
