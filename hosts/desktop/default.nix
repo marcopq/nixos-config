@@ -1,6 +1,15 @@
 # Desktop PC: i5-13400F + RTX 4060, Intel Wi-Fi. NixOS on the Crucial 240 GB SATA SSD (provisional).
-{ inputs, ... }:
+{
+  config,
+  lib,
+  inputs,
+  ...
+}:
 
+let
+  provisional =
+    config.disko.devices.disk.main.device == "/dev/disk/by-id/ata-CT240BX500SSD1_1911E178BDA5";
+in
 {
   imports = [
     inputs.disko.nixosModules.disko
@@ -18,6 +27,12 @@
   # systemd-boot is installed to the fallback path EFI/BOOT/BOOTX64.EFI of this disk,
   # pick it from the motherboard boot menu. Switch to true once NixOS is the main system.
   boot.loader.efi.canTouchEfiVariables = false;
+
+  # Passwordless sudo only while NixOS lives on the provisional Crucial 240 GB SSD, so rebuilds
+  # can run unattended over SSH. It is tied to disko's target disk (not to a comment): pointing
+  # disko.nix at the final disk re-enables the sudo password automatically.
+  security.sudo.wheelNeedsPassword = !provisional;
+  warnings = lib.optional provisional "desktop: provisional install on the 240 GB SSD, sudo does not ask for a password (see hosts/desktop/default.nix).";
 
   # Monthly integrity check of all btrfs filesystems (fstrim is already on by default).
   services.btrfs.autoScrub.enable = true;
