@@ -22,7 +22,10 @@ in
           content = {
             type = "filesystem";
             format = "vfat";
-            extraArgs = [ "-n" "NIXBOOT" ];
+            extraArgs = [
+              "-n"
+              "NIXBOOT"
+            ];
             mountpoint = "/boot";
             mountOptions = [ "umask=0077" ];
           };
@@ -31,7 +34,11 @@ in
           size = "100%";
           content = {
             type = "btrfs";
-            extraArgs = [ "-f" "-L" "nixos" ];
+            extraArgs = [
+              "-f"
+              "-L"
+              "nixos"
+            ];
             subvolumes = {
               "@" = {
                 mountpoint = "/";
