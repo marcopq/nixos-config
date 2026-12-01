@@ -22,6 +22,9 @@
   # Monthly integrity check of all btrfs filesystems (fstrim is already on by default).
   services.btrfs.autoScrub.enable = true;
 
+  # Intel CNVi Bluetooth (same card as the Wi-Fi). Plasma picks it up via bluedevil.
+  hardware.bluetooth.enable = true;
+
   # Existing data disks (btrfs, whole volume). Never formatted by this config.
   # nofail + short timeout: a missing/failed disk must not block boot.
   fileSystems =
