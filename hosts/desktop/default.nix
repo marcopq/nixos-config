@@ -13,6 +13,7 @@
     ../../modules/gaming.nix
     ../../modules/ssh.nix
     ../../modules/agents.nix
+    ../../modules/agent-sandbox.nix
   ];
 
   # Do not touch the firmware boot order while Bazzite is still the default OS:
