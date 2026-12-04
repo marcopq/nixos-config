@@ -4,11 +4,11 @@
 {
   imports = [
     ./hardware-configuration.nix
-    ../../modules/base.nix
-    ../../modules/cachyos.nix
-    ../../modules/plasma.nix
-    ../../modules/gaming.nix
-    ../../modules/ssh.nix
+    ../../os/base.nix
+    ../../os/cachyos.nix
+    ../../os/plasma.nix
+    ../../os/gaming.nix
+    ../../os/ssh.nix
   ];
 
   # QEMU/KVM + SPICE guest integration (system daemon + user session agent for auto-resize & clipboard)

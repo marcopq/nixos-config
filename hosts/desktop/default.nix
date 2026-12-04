@@ -6,14 +6,14 @@
     inputs.disko.nixosModules.disko
     ./disko.nix
     ./hardware-configuration.nix
-    ../../modules/base.nix
-    ../../modules/cachyos.nix
-    ../../modules/nvidia.nix
-    ../../modules/plasma.nix
-    ../../modules/gaming.nix
-    ../../modules/ssh.nix
-    ../../modules/agents.nix
-    ../../modules/keyd.nix
+    ../../os/base.nix
+    ../../os/cachyos.nix
+    ../../os/nvidia.nix
+    ../../os/plasma.nix
+    ../../os/gaming.nix
+    ../../os/ssh.nix
+    ../../os/agents.nix
+    ../../os/keyd.nix
   ];
 
   # Do not touch the firmware boot order while Bazzite is still the default OS:
@@ -22,7 +22,7 @@
   boot.loader.efi.canTouchEfiVariables = false;
 
   # Root always needs a password typed by a human; coding agents get a KDE dialog for it
-  # (see modules/agents.nix).
+  # (see os/agents.nix).
   security.sudo.wheelNeedsPassword = true;
 
   # Monthly integrity check of all btrfs filesystems (fstrim is already on by default).
