@@ -2,6 +2,7 @@
 {
   imports = [
     ../../home
+    ../../home/gaming.nix
     ../../home/agents.nix
     ../../home/agent-sandbox.nix
   ];
